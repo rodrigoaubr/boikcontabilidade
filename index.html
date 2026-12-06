@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Contabilidade para profissionais da saúde no Rio de Janeiro | Boik</title>
-  <meta name="description" content="Assessoria contábil para psicólogos, médicos, dentistas e outros profissionais da saúde no Rio de Janeiro. Abertura de empresa, contabilidade mensal e imposto de renda, com explicação em português claro. Peça um orçamento gratuito.">
+  <meta name="description" content="Pague apenas 6% de imposto, dentro da lei. Contabilidade para psicólogos, médicos, dentistas e outros profissionais da saúde no Rio de Janeiro.">
   <link rel="icon" href="assets/logo-boik.jpg">
   <meta name="theme-color" content="#0E1B33">
 
@@ -12,103 +12,165 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Contabilidade para profissionais da saúde no Rio de Janeiro | Boik">
-  <meta property="og:description" content="Contabilidade para profissionais da saúde, em português claro. Peça um orçamento gratuito pelo WhatsApp.">
-  <meta property="og:image" content="assets/david.jpg">
+  <meta property="og:description" content="Pague apenas 6% de imposto, dentro da lei, com um contador que realmente te entende.">
+  <meta property="og:url" content="https://rodrigoaubr.github.io/boikcontabilidade/">
+  <meta property="og:image" content="https://rodrigoaubr.github.io/boikcontabilidade/assets/david.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rodrigoaubr.github.io/boikcontabilidade/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            display: ['Fraunces', 'Georgia', 'serif']
-          },
-          colors: {
-            brand: '#1F3A6E',   // azul-marinho do logo: CTAs em fundo claro
-            ink: '#0E1B33',     // azul quase preto: texto e blocos escuros
-            muted: '#4B5568',
-            line: '#DDE3EC',
-            paper: '#F5F7FA',   // fundo alternado
-            teal: '#2BB5A0'     // acento de saúde: só em fundo escuro, ícones e indicadores
-          }
-        }
-      }
-    }
-  </script>
+  <!-- CSS gerado com Tailwind 3.4.16 (assets/tailwind.css). Ao mudar classes, regerar. -->
+  <link rel="stylesheet" href="assets/tailwind.css">
   <style>
     html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { font-size: 17px; line-height: 1.6; }
-    h1, h2, h3, .font-display { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.015em; line-height: 1.08; }
+    body { font-size: 17px; line-height: 1.6; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    body > footer { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+    h1, h2, h3, .font-display { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.015em; line-height: 1.1; }
     h1 { font-weight: 600; }
     h2, h3 { font-weight: 500; }
+    h1, h2, h3, blockquote { text-wrap: balance; }
+    h2 { line-height: 1.12; }
+    h3 { line-height: 1.2; letter-spacing: -0.01em; }
+    p, li, summary { text-wrap: pretty; overflow-wrap: break-word; }
+    summary { line-height: 1.4; }
+    blockquote { line-height: 1.5; }
+    /* luz sobre escuro pede um pouco mais de entrelinha e respiro */
+    .hero-bg p, .bg-ink p, .bg-ink li, .mod-dark p { line-height: 1.65; letter-spacing: 0.005em; }
+    .hero-bg p.num, .bg-ink p.num, .mod-dark p.num { line-height: 1; letter-spacing: -0.02em; }
+    .bg-ink h1, .bg-ink h2, .hero-bg h1 { letter-spacing: -0.01em; }
 
-    /* Botões */
     .btn { transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease; }
-    .btn:hover { transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
-    .btn-light { background:#2BB5A0; color:#0E1B33; }
-    .btn-light:hover { background:#3CC7B1; }
+    @media (hover: hover) { .btn:hover { transform: translateY(-1px); } }
+    .btn:active { transform: translateY(0) scale(.98); transition-duration: 90ms; }
+    .btn svg, .btn-icon { transition: transform 250ms cubic-bezier(.16,1,.3,1); }
+    @media (hover: hover) { .btn:hover svg { transform: scale(1.12) rotate(-6deg); } }
+    a.underline { transition: text-decoration-color 200ms ease; }
+    .chip:active { transform: scale(.97); }
+    .chip { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease; }
+    /* feedback: a mensagem do botão mudou depois de escolher a área */
+    .nudge { animation: nudge 450ms cubic-bezier(.16,1,.3,1); }
+    @keyframes nudge { 35% { transform: scale(1.035); } }
+    .btn { position: relative; isolation: isolate; overflow: hidden; }
+    .btn::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.38) 48%, transparent 76%); transform: translateX(-130%); transition: transform 650ms ease; }
+    @media (hover: hover) { .btn:hover::after { transform: translateX(130%); } }
+    .btn-light { background: linear-gradient(180deg, #3CC7B1 0%, #2BB5A0 52%, #25A28E 100%); color:#0E1B33; box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+    .btn-light:hover, .btn-light:active { background: linear-gradient(180deg, #52D4BF 0%, #3CC7B1 48%, #2BB5A0 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 22px rgba(43,181,160,.32); }
+    .btn-ghost { background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(0,0,0,.38) 46%, rgba(150,170,200,.10)); border: 1px solid rgba(198,198,198,.5); color: #fff; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+    .btn-ghost:hover { border-color: rgba(220,230,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 22px rgba(170,200,255,.2); }
+    .magnetic { translate: var(--mx, 0px) var(--my, 0px); transition: translate 260ms cubic-bezier(.16,1,.3,1), transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease; }
 
-    /* Cabeçalho: barra de progresso de leitura */
     #progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: #2BB5A0; transform-origin: left; transform: scaleX(0); }
     .nav-link { position: relative; padding: 4px 0; }
     .nav-link::after { content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:#1F3A6E; transform:scaleX(0); transform-origin:left; transition:transform 250ms ease; }
     .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
     .nav-link.is-active { color:#0E1B33; }
 
-    /* Hero: sequência de entrada única */
-    .hero-in { opacity: 0; transform: translateY(14px); animation: heroIn 700ms cubic-bezier(.2,.7,.2,1) forwards; }
-    @keyframes heroIn { to { opacity: 1; transform: none; } }
-    .hero-bg { background:
-      radial-gradient(900px 500px at 85% 10%, rgba(43,181,160,.10), transparent 60%),
-      #0E1B33; }
+    /* Entrada do hero: o estado final é o padrão; a animação parte dele (nada fica escondido se ela falhar). */
+    .appear { animation-duration: 1.05s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.16,1,.3,1); animation-delay: var(--d, .08s); }
+    .appear--scale { animation-name: in-scale; } .appear--soft { animation-name: in-soft; } .appear--pop { animation-name: in-pop; }
+    .appear--btn { animation-name: in-btn; } .appear--side { animation-name: in-side; } .appear--stat { animation-name: in-stat; }
+    .appear.is-in { animation: none; opacity: 1; transform: none; clip-path: none; filter: none; }
+    @keyframes in-scale { from { opacity: 0; transform: scale(.84); } }
+    @keyframes in-soft { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes in-pop { 0% { opacity: 0; transform: scale(.9); } 70% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes in-btn { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+    @keyframes in-side { from { opacity: 0; transform: translateX(22px); } }
+    @keyframes in-stat { from { opacity: 0; transform: translateY(20px); } }
+    @keyframes in-star { from { transform: scale(.2) rotate(-50deg); opacity: 0; } 65% { transform: scale(1.2) rotate(8deg); opacity: 1; } }
+    @keyframes in-em { from { opacity: .35; filter: blur(4px); } }
+    @keyframes wordIn { from { transform: translateY(108%); } }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 5px; background: linear-gradient(90deg, #1F3A6E 0%, #17305E 52%, #0E1B33 100%); border: 1px solid rgba(43,181,160,.35); color: #E6F4F1; font-size: 14px; font-weight: 500; line-height: 1.3; }
+    .badge-star { flex: none; filter: drop-shadow(0 0 3px rgba(43,181,160,.5)); animation: in-star .9s cubic-bezier(.16,1,.3,1) .28s both; }
+    #hero-h1 em { display: inline-block; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.04em; letter-spacing: -0.02em; color: #2BB5A0; animation: in-em 1.2s cubic-bezier(.16,1,.3,1) .72s both; }
+    .hw { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .05em .16em; margin: -.06em -.05em -.16em; }
+    .hw > span { display: inline-block; animation: wordIn 950ms cubic-bezier(.16,1,.3,1) calc(.42s + var(--i) * 45ms) both; }
+    /* continuidade ao rolar: texto que se preenche e máscara que revela */
+    .fill-on .fw { opacity: .28; transition: opacity 140ms linear; }
+    [data-mask].mask-ready { clip-path: inset(0 0 100% 0 round 12px); }
+    [data-mask].mask-ready img { transform: scale(1.14); }
+    [data-mask].mask-in { clip-path: inset(0 0 0 0 round 12px); transition: clip-path 1.2s cubic-bezier(.16,1,.3,1); }
+    [data-mask].mask-in img { transform: scale(1); transition: transform 1.5s cubic-bezier(.16,1,.3,1); }
+    #hero-copy, #hero-media { will-change: transform; }
+    .hero-bg { background: radial-gradient(900px 500px at 85% 10%, rgba(43,181,160,.10), transparent 60%), #0E1B33; }
     .chip { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
     .chip[aria-pressed="true"] { background:#2BB5A0; color:#0E1B33; border-color:#2BB5A0; }
 
-    /* Conversa de exemplo */
     .msg { opacity: 0; transform: translateY(8px) scale(.98); transition: opacity 350ms ease, transform 350ms ease; }
     .msg.on { opacity: 1; transform: none; }
     .dots span { display:inline-block; width:6px; height:6px; border-radius:50%; background:#8A94A6; margin:0 2px; animation: blink 1s infinite ease-in-out; }
     .dots span:nth-child(2){ animation-delay:.15s } .dots span:nth-child(3){ animation-delay:.3s }
     @keyframes blink { 0%,80%,100%{opacity:.25} 40%{opacity:1} }
 
-    /* Entradas ao rolar: só em blocos-chave */
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 500ms ease-out, transform 700ms cubic-bezier(.16,1,.3,1); }
     .reveal.is-visible { opacity: 1; transform: none; }
 
-    /* Linhas de serviço */
-    .svc { transition: background-color 200ms ease, padding 200ms ease; }
-    .svc:hover { background:#F5F7FA; }
-    .svc .arrow { transition: transform 200ms ease; }
-    .svc:hover .arrow { transform: translateX(4px); }
+    .bar { height: 10px; border-radius: 9999px; background: #DDE3EC; overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 0; border-radius: 9999px; transition: width 900ms cubic-bezier(.2,.7,.2,1) 200ms; }
+    .is-visible .bar > span { width: var(--w); }
+    .float-cta { transition: opacity 250ms ease, transform 250ms ease; }
+    .float-cta.is-away { opacity: 0; transform: translateY(12px); pointer-events: none; }
+    /* Painel de instrumento: módulos com rótulo, LED e leitura */
+    .mod { border: 1px solid #DDE3EC; border-radius: 16px; }
+    .mod-dark { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; }
+    .mod-head { display: flex; align-items: center; gap: .5rem; font-size: 15px; font-weight: 600; letter-spacing: 0; color: #4B5568; line-height: 1.3; }
+    .mod-dark .mod-head { color: #9FB0CB; }
+    .led { width: 8px; height: 8px; border-radius: 9999px; background: #2BB5A0; flex: none; }
+    .led-warn { background: #E8A317; color: #E8A317; }
+    .led { position: relative; color: #2BB5A0; }
+    .led::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid currentColor; opacity: 0; }
+    .is-visible .led::after { animation: ledOn 900ms cubic-bezier(.16,1,.3,1) 250ms 1 both; }
+    @keyframes ledOn { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3); opacity: 0; } }
+    .num { font-family: 'Fraunces', Georgia, serif; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; line-height: 1; }
+    .scale { position: relative; height: 24px; margin-top: 6px; }
+    .scale i { position: absolute; top: 0; width: 1px; height: 7px; background: #8A94A6; }
+    .scale b { position: absolute; top: 10px; font-size: 13px; font-weight: 600; color: #4B5568; font-variant-numeric: tabular-nums; }
+    .track { height: 4px; }
+    /* Hero: o aro de instrumento se desenha ao redor da foto. Estado final é o padrão. */
+    .hero-ring { stroke: rgba(43,181,160,.6); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 0; animation: ringDraw 1300ms cubic-bezier(.16,1,.3,1) 300ms both; }
+    .hero-ticks { stroke: rgba(43,181,160,.55); stroke-width: 1; animation: ringTicks 600ms ease-out 1100ms both; }
+    @keyframes ringDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes ringTicks { from { opacity: 0; } }
+    /* marcador na régua: aponta o valor exato depois que a barra chega */
+    .scale u { position: absolute; top: -7px; width: 0; height: 0; margin-left: -4px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 5px solid currentColor; opacity: 0; transition: opacity 300ms ease-out 1100ms; }
+    .is-visible .scale u { opacity: 1; }
+    /* superfícies do navegador, no tom da marca */
+    ::selection { background: #2BB5A0; color: #0E1B33; }
+    html { caret-color: #2BB5A0; accent-color: #1F3A6E; scrollbar-color: #8A94A6 #F5F7FA; }
+    summary:hover { color: #1F3A6E; }
+    @media (hover: hover) { summary:hover .chev { transform: translateY(2px); } details[open] summary:hover .chev { transform: rotate(180deg) translateY(2px); } }
+    .copy { transition: border-color 180ms ease, color 180ms ease; }
+    .copy[data-done="true"] { color: #2BB5A0; border-color: #2BB5A0; }
+    #msg-preview { transition: opacity 200ms ease-out; }
+    .card { transition: transform 250ms cubic-bezier(.16,1,.3,1), border-color 200ms ease, opacity 500ms ease-out; }
+    @media (hover: hover) { .card:hover { transform: translateY(-3px); border-color: #1F3A6E; } }
 
-    /* Carrossel de avaliações (controlado pelo usuário) */
-    .strip { scrollbar-width: none; scroll-snap-type: x mandatory; }
-    .strip::-webkit-scrollbar { display: none; }
-    .strip > * { scroll-snap-align: start; }
-
-    /* FAQ */
     summary::-webkit-details-marker { display: none; }
+    details { interpolate-size: allow-keywords; }
+    details::details-content { block-size: 0; overflow: clip; transition: block-size 300ms cubic-bezier(.16,1,.3,1), content-visibility 300ms allow-discrete; }
+    details[open]::details-content { block-size: auto; }
     details .chev { transition: transform 250ms ease; }
     details[open] .chev { transform: rotate(180deg); }
     details[open] .ans { animation: ans 300ms ease-out; }
     @keyframes ans { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-
-    /* Linha do tempo dos passos */
-    .step-line { background: linear-gradient(#DDE3EC,#DDE3EC); }
 
     :focus-visible { outline: 3px solid #2BB5A0; outline-offset: 3px; }
     .on-light :focus-visible { outline-color: #1F3A6E; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-in, .reveal, .msg { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
-      .btn, .svc, .svc .arrow, .nav-link::after { transition: none; }
+      .appear, .badge-star, #hero-h1 em, .hw > span, .msg { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; transition: none !important; }
+      .fill-on .fw { opacity: 1; }
+      [data-mask].mask-ready { clip-path: none; } [data-mask].mask-ready img { transform: none; }
+      #hero-copy, #hero-media { will-change: auto; }
+      .reveal { transform: none !important; transition: opacity 300ms ease-out !important; transition-delay: 0s !important; }
+      .is-visible .led::after, .nudge, .hero-ring, .hero-ticks { animation: none !important; }
+      details::details-content { transition: none; }
+      .btn, .card, .nav-link::after, .float-cta { transition: none; }
+      .bar > span { width: var(--w) !important; transition: none; }
+      .btn:hover, .card:hover { transform: none; }
       .dots span { animation: none; }
       details[open] .ans { animation: none; }
     }
@@ -120,8 +182,9 @@
     "@context": "https://schema.org",
     "@type": "AccountingService",
     "name": "Boik Contabilidade Consultiva",
-    "description": "Assessoria contábil para profissionais da saúde e pequenos negócios no Rio de Janeiro.",
-    "image": "assets/david.jpg",
+    "description": "Contabilidade especializada em profissionais da área da saúde no Rio de Janeiro.",
+    "image": "https://rodrigoaubr.github.io/boikcontabilidade/assets/david.jpg",
+    "url": "https://rodrigoaubr.github.io/boikcontabilidade/",
     "telephone": "+5521993450602",
     "email": "david_bj16@hotmail.com",
     "address": {
@@ -140,14 +203,13 @@
     }],
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "148" },
     "areaServed": "Rio de Janeiro",
-    "sameAs": ["https://www.instagram.com/boikcontabilidade/"]
+    "sameAs": ["https://www.instagram.com/davidboikcontador/"]
   }
   </script>
 </head>
 
 <body class="bg-white text-ink font-sans antialiased pb-20 md:pb-0">
 
-  <!-- Ícone do WhatsApp (definido uma vez, usado várias) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
   </svg>
@@ -155,20 +217,20 @@
   <!-- ============ CABEÇALHO ============ -->
   <header class="on-light sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
     <div class="max-w-[1200px] mx-auto px-6 md:px-12 h-[72px] flex items-center justify-between gap-6">
-      <a href="#topo" aria-label="Boik Contabilidade, início">
+      <a href="#topo" aria-label="Boik Contabilidade, início" class="appear appear--scale py-1" style="--d:.08s">
         <img src="assets/logo-boik.jpg" alt="Boik Contabilidade" width="333" height="128" class="h-10 w-auto">
       </a>
-      <nav aria-label="Principal" class="hidden md:flex items-center gap-8 text-[15px] font-medium text-muted">
-        <a href="#servicos" class="nav-link hover:text-ink">Serviços</a>
-        <a href="#avaliacoes" class="nav-link hover:text-ink">Avaliações</a>
-        <a href="#perguntas" class="nav-link hover:text-ink">Perguntas</a>
-        <a href="#contato" class="nav-link hover:text-ink">Contato</a>
+      <nav aria-label="Principal" class="hidden md:flex items-center gap-5 lg:gap-8 text-[15px] font-medium text-muted">
+        <a href="#servicos" class="nav-link appear appear--scale hover:text-ink" style="--d:.16s">Serviços</a>
+        <a href="#avaliacoes" class="nav-link appear appear--soft hover:text-ink" style="--d:.28s">Avaliações</a>
+        <a href="#duvidas" class="nav-link appear appear--scale hover:text-ink" style="--d:.40s">Dúvidas</a>
+        <a href="#contato" class="nav-link appear appear--soft hover:text-ink" style="--d:.52s">Contato</a>
       </nav>
       <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AA."
-         target="_blank" rel="noopener noreferrer" data-cta="header"
-         class="btn hidden sm:inline-flex items-center gap-2 rounded-lg bg-brand text-white font-semibold px-5 py-2.5 text-[15px]">
+         target="_blank" rel="noopener noreferrer" data-cta="header" style="--d:.34s"
+         class="btn appear appear--scale hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-brand text-white font-semibold px-5 py-3 text-[15px]">
         <svg width="18" height="18" aria-hidden="true"><use href="#wa"/></svg>
-        WhatsApp
+        <span><span class="md:hidden lg:inline">Falar no </span>WhatsApp</span>
       </a>
     </div>
     <div id="progress" aria-hidden="true"></div>
@@ -179,107 +241,381 @@
     <!-- ============ 1. HERO ============ -->
     <section class="hero-bg text-white overflow-hidden">
       <div class="max-w-[1200px] mx-auto px-6 md:px-12 py-14 md:py-24 grid lg:grid-cols-12 gap-14 items-center">
-        <div class="lg:col-span-7">
-          <h1 class="hero-in text-[40px] sm:text-5xl md:text-[64px] max-w-[18ch]" style="animation-delay:.05s">Contabilidade para profissionais da saúde, em português claro.</h1>
-          <p class="hero-in mt-6 text-lg md:text-xl text-[#C9D3E3] max-w-[34rem]" style="animation-delay:.2s">Abra sua empresa sem custo e pague a partir de 6% de imposto mensal.*</p>
+        <div id="hero-copy" class="lg:col-span-7">
+          <p class="badge appear appear--pop mb-5" style="--d:.22s"><svg class="badge-star" width="18" height="20" viewBox="0 0 24 24" fill="#2BB5A0" aria-hidden="true"><path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/></svg>Contabilidade especializada em profissionais da área da saúde</p>
+          <h1 id="hero-h1" class="text-[clamp(34px,5vw,52px)] max-w-[22ch] md:max-w-[24ch]">Pague apenas <em>6% de imposto,</em> dentro da lei, com um contador que realmente te entende.</h1>
+          <p class="appear appear--soft mt-6 text-lg md:text-xl text-[#C9D3E3] max-w-[36rem]" style="--d:.82s;animation-duration:1.25s">Com uma linguagem simples e descomplicada, ajudamos profissionais da área da saúde a organizar a vida fiscal e pagar só o que é justo.</p>
+          <a href="#avaliacoes" class="appear appear--soft mt-5 inline-flex items-center gap-2 text-[15px] md:hidden" style="--d:.9s" aria-label="Nota 5,0 em 148 avaliações no Google. Ver avaliações">
+            <img src="assets/google-estrelas.png" alt="" width="740" height="138" class="h-6 w-auto bg-white rounded px-1.5 py-0.5">
+            <span class="font-semibold">5,0</span><span class="text-[#C9D3E3]">· 148 avaliações</span>
+          </a>
 
-          <div class="hero-in mt-9" style="animation-delay:.35s">
-            <p id="chips-label" class="text-sm text-[#9FB0CB] mb-3">Qual é a sua área?</p>
-            <div class="flex flex-wrap gap-2" role="group" aria-labelledby="chips-label" id="chips">
-              <button type="button" class="chip rounded-full border border-white/25 px-4 py-2 text-[15px] font-medium hover:border-white/60" data-area="psicologia" aria-pressed="false">Psicologia</button>
-              <button type="button" class="chip rounded-full border border-white/25 px-4 py-2 text-[15px] font-medium hover:border-white/60" data-area="medicina" aria-pressed="false">Medicina</button>
-              <button type="button" class="chip rounded-full border border-white/25 px-4 py-2 text-[15px] font-medium hover:border-white/60" data-area="odontologia" aria-pressed="false">Odontologia</button>
-              <button type="button" class="chip rounded-full border border-white/25 px-4 py-2 text-[15px] font-medium hover:border-white/60" data-area="outra área da saúde" aria-pressed="false">Outra área da saúde</button>
-            </div>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a id="hero-cta" href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%20e%20sou%20profissional%20da%20sa%C3%BAde.%20Quero%20pagar%20menos%20imposto."
+               target="_blank" rel="noopener noreferrer" data-cta="hero" style="--d:.96s"
+               class="btn btn-light magnetic appear appear--btn inline-flex max-sm:w-full justify-center items-center gap-3 rounded-lg font-semibold px-6 py-4">
+              <svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>
+              Quero pagar menos imposto
+            </a>
+            <a href="#avaliacoes" class="btn btn-ghost appear appear--side inline-flex max-sm:w-full justify-center text-center items-center rounded-lg font-semibold px-5 py-4" style="--d:1.1s">Veja o que os nossos clientes dizem</a>
           </div>
 
-          <div class="hero-in mt-8 flex flex-col items-start gap-4" style="animation-delay:.5s">
-            <a id="hero-cta" href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%20e%20sou%20profissional%20da%20sa%C3%BAde.%20Quero%20pedir%20um%20or%C3%A7amento%20gratuito."
-               target="_blank" rel="noopener noreferrer" data-cta="hero"
-               class="btn btn-light inline-flex items-center gap-3 rounded-lg font-semibold px-8 py-4">
-              <svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>
-              Falar com o David no WhatsApp
-            </a>
-            <p class="text-sm text-[#9FB0CB]">Atendimento de segunda a sexta, das 9h às 17h.</p>
+          <div class="appear appear--soft mt-9" style="--d:1.18s">
+            <p id="chips-label" class="text-sm text-[#9FB0CB] mb-1">Qual é a sua área?</p>
+            <p class="text-sm text-[#9FB0CB] mb-3">Escolha e a sua mensagem no WhatsApp já sai pronta para a sua área.</p>
+            <div class="flex flex-wrap gap-2" role="group" aria-labelledby="chips-label" id="chips">
+              <button type="button" class="chip rounded-full border border-white/25 px-4 py-2.5 min-h-[44px] text-[15px] font-medium hover:border-white/60" data-area="psicologia" aria-pressed="false">Psicologia</button>
+              <button type="button" class="chip rounded-full border border-white/25 px-4 py-2.5 min-h-[44px] text-[15px] font-medium hover:border-white/60" data-area="medicina" aria-pressed="false">Medicina</button>
+              <button type="button" class="chip rounded-full border border-white/25 px-4 py-2.5 min-h-[44px] text-[15px] font-medium hover:border-white/60" data-area="odontologia" aria-pressed="false">Odontologia</button>
+              <button type="button" class="chip rounded-full border border-white/25 px-4 py-2.5 min-h-[44px] text-[15px] font-medium hover:border-white/60" data-area="outra área da saúde" aria-pressed="false">Outra área da saúde</button>
+            </div>
+            <p class="hidden sm:block mt-4 text-sm text-[#9FB0CB] max-w-[46ch]" aria-live="polite"><span class="font-semibold text-[#C9D3E3]">Sua mensagem: </span><span id="msg-preview"></span></p>
           </div>
         </div>
 
-        <!-- Foto + conversa de exemplo -->
-        <div class="hero-in lg:col-span-5 relative max-w-md w-full mx-auto lg:max-w-none pb-24 sm:pb-20" style="animation-delay:.3s">
-          <img src="assets/david.jpg" alt="David Boik, contador responsável pela Boik Contabilidade" width="633" height="848"
-               class="w-full rounded-xl object-cover aspect-[4/5] ring-1 ring-white/15">
-          <div class="absolute -bottom-0 left-3 right-3 sm:left-[-28px] sm:right-8 bg-white text-ink rounded-xl shadow-[0_18px_40px_rgba(0,0,0,.35)] p-4" id="chat" aria-label="Exemplo ilustrativo de conversa no WhatsApp">
-            <div class="flex items-center justify-between mb-3">
-              <p class="text-sm font-semibold flex items-center gap-2"><span class="inline-block w-2 h-2 rounded-full bg-teal"></span>David Boik</p>
-              <p class="text-xs text-muted">Exemplo de conversa</p>
-            </div>
-            <div class="space-y-2 text-[14px] leading-snug min-h-[148px]">
-              <p class="msg ml-auto max-w-[88%] bg-[#DCF3EE] rounded-lg rounded-tr-sm px-3 py-2" id="m1">Oi, David. Atuo em <span id="area-txt">psicologia</span> e recebo como pessoa física. Vale abrir uma empresa?</p>
-              <p class="msg w-fit bg-paper rounded-lg px-3 py-2 dots" id="typing" aria-hidden="true"><span></span><span></span><span></span></p>
-              <p class="msg max-w-[88%] bg-paper rounded-lg rounded-tl-sm px-3 py-2" id="m2">Depende do seu faturamento e da sua atividade. Me passa uns números e eu faço a conta com você.</p>
-              <p class="msg max-w-[88%] bg-paper rounded-lg rounded-tl-sm px-3 py-2" id="m3">A primeira conversa é gratuita.</p>
-            </div>
+        <!-- Foto do David + avaliação do Google -->
+        <div id="hero-media" class="appear appear--soft lg:col-span-5 relative w-full max-w-md mx-auto md:max-w-none lg:mx-0 sm:pb-6" style="--d:.5s">
+          <div class="relative">
+            <img src="assets/david.jpg" alt="David Boik, contador responsável pela Boik Contabilidade" width="633" height="848"
+                 class="w-full rounded-xl object-cover aspect-[4/5] md:aspect-[16/10] md:object-[50%_14%] lg:aspect-[4/5] lg:object-center ring-1 ring-white/15">
+            <!-- Aro de instrumento: contorno que se desenha e marcas de régua -->
+            <svg class="hero-bezel pointer-events-none absolute overflow-visible" style="inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px)" aria-hidden="true" focusable="false">
+              <rect class="hero-ring" x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" rx="19" pathLength="1" fill="none"/>
+              <g class="hero-ticks"><line x1="10%" x2="10%" y1="-6" y2="-1"/><line x1="10%" x2="10%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/><line x1="20%" x2="20%" y1="-6" y2="-1"/><line x1="20%" x2="20%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/><line x1="30%" x2="30%" y1="-6" y2="-1"/><line x1="30%" x2="30%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/><line x1="40%" x2="40%" y1="-6" y2="-1"/><line x1="40%" x2="40%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/><line x1="50%" x2="50%" y1="-6" y2="-1"/><line x1="50%" x2="50%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/><line x1="60%" x2="60%" y1="-6" y2="-1"/><line x1="60%" x2="60%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/><line x1="70%" x2="70%" y1="-6" y2="-1"/><line x1="70%" x2="70%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/><line x1="80%" x2="80%" y1="-6" y2="-1"/><line x1="80%" x2="80%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/><line x1="90%" x2="90%" y1="-6" y2="-1"/><line x1="90%" x2="90%" y1="calc(100% + 1px)" y2="calc(100% + 6px)"/></g>
+            </svg>
           </div>
+
+          <!-- Avaliação do Google -->
+          <a href="https://www.google.com/maps/search/?api=1&query=Boik+Contabilidade+Consultiva+Av.+Maracan%C3%A3+1351+Rio+de+Janeiro" target="_blank" rel="noopener noreferrer"
+             class="absolute bottom-3 left-3 sm:bottom-6 sm:left-4 lg:bottom-10 lg:-left-8 bg-white text-ink rounded-xl shadow-[0_14px_32px_rgba(0,0,0,.30)] px-4 py-3 sm:px-4 sm:py-3 sm:w-[400px] block"
+             aria-label="Nota 5,0 em 148 avaliações no Google. Ver avaliações">
+            <div class="flex items-center gap-4">
+              <div class="shrink-0">
+                <img src="assets/google-estrelas.png" alt="Google, 5 estrelas" width="740" height="138" class="h-6 sm:h-7 w-auto mb-1.5">
+                <p class="flex items-baseline gap-2"><span class="font-display text-3xl sm:text-4xl leading-none">5,0</span><span class="text-[#9A5B00] text-sm tracking-wider" aria-hidden="true">★★★★★</span></p>
+              </div>
+              <div class="min-w-0 sm:border-l sm:border-line sm:pl-4">
+                <p class="text-sm font-semibold">148 avaliações no Google</p>
+                <p class="hidden sm:block mt-1 text-[13px] leading-snug text-muted line-clamp-2">“Profissional experiente e que consegue explicar tudo pra quem nao é da área como eu.” <span class="whitespace-nowrap">· Laysa Cristina</span></p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="hidden md:block max-w-[1200px] mx-auto px-6 md:px-12 pb-14 md:-mt-10">
+        <div class="border-t border-white/15 pt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 text-[15px] text-[#D8E0EE]">
+          <p class="appear appear--stat inline-flex items-center gap-3" style="--d:1.12s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2BB5A0" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>Nota 5,0 em 148 avaliações no Google</p>
+          <p class="appear appear--stat inline-flex items-center gap-3" style="--d:1.28s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2BB5A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Abertura de empresa em cerca de 7 dias</p>
+          <p class="appear appear--stat inline-flex items-center gap-3" style="--d:1.44s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2BB5A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Você fala direto com o contador, pelo WhatsApp</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ 2. DORES ============ -->
+    <!-- ============ 2. DORES (painel de alertas) ============ -->
     <section class="on-light py-16 md:py-24">
       <div class="max-w-[1200px] mx-auto px-6 md:px-12">
-        <h2 class="text-3xl md:text-[44px] max-w-3xl reveal">Você estudou para cuidar de pessoas, não de planilha.</h2>
-        <div class="mt-12 grid md:grid-cols-3 gap-10">
-          <div class="reveal border-l-2 border-teal pl-6">
-            <h3 class="text-2xl">Carnê-leão</h3>
-            <p class="mt-3 text-muted">O imposto mensal de quem recebe como pessoa física. Eu explico quando ele pesa e quando dá para sair dele.</p>
-          </div>
-          <div class="reveal border-l-2 border-teal pl-6">
-            <h3 class="text-2xl">Pessoa física ou empresa?</h3>
-            <p class="mt-3 text-muted">Atender como autônomo ou abrir uma empresa muda o imposto que você paga. Eu faço a conta com você, sem susto.</p>
-          </div>
-          <div class="reveal border-l-2 border-teal pl-6">
-            <h3 class="text-2xl">Nota fiscal</h3>
-            <p class="mt-3 text-muted">Quando emitir, para quem e como. Passo a passo, sem "contabilês".</p>
+        <h2 class="text-[clamp(30px,4vw,44px)] max-w-3xl reveal">Você se reconhece em alguma dessas situações?</h2>
+        <div class="mod mt-12 reveal overflow-hidden">
+          <p class="mod-head bg-white px-6 md:px-8 py-4 border-b border-line"><span class="led led-warn"></span>Sinais de alerta</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line">
+            <div class="bg-white p-6 md:p-8">
+              <p class="mod-head"><span class="led led-warn"></span>Organização</p>
+              <h3 class="mt-4 text-2xl">Perdido com a contabilidade</h3>
+              <p class="mt-3 text-muted">Guias, Receita, CRP, carnê-leão, PF ou PJ, nota fiscal, Simples... e ninguém explica direito o que você precisa fazer.</p>
+            </div>
+            <div class="bg-white p-6 md:p-8">
+              <p class="mod-head"><span class="led led-warn"></span>Imposto</p>
+              <h3 class="mt-4 text-2xl">Imposto alto demais</h3>
+              <p class="mt-3 text-muted">Pagando como pessoa física, perto de 27,5%, sem saber que existe um caminho legal mais barato.</p>
+            </div>
+            <div class="bg-white p-6 md:p-8">
+              <p class="mod-head"><span class="led led-warn"></span>Suporte</p>
+              <h3 class="mt-4 text-2xl">Contador que some</h3>
+              <p class="mt-3 text-muted">Mensagem sem resposta, explicação confusa, problema que ninguém resolve e a sensação de estar sozinho.</p>
+            </div>
+            <div class="bg-white p-6 md:p-8">
+              <p class="mod-head"><span class="led led-warn"></span>Atendimento</p>
+              <h3 class="mt-4 text-2xl">Atendimento genérico</h3>
+              <p class="mt-3 text-muted">Um escritório que não conhece a rotina e as regras do seu negócio.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 3. SERVIÇOS ============ -->
-    <section id="servicos" class="on-light py-16 md:py-28 bg-paper border-y border-line">
+    <!-- ============ 2b. AUTÔNOMO x EMPRESA (medidor duplo) ============ -->
+    <section id="comparar" class="on-light py-16 md:py-24 bg-paper border-y border-line">
       <div class="max-w-[1200px] mx-auto px-6 md:px-12">
-        <h2 class="text-3xl md:text-[44px] reveal">O que eu faço por você</h2>
-
-        <div class="mt-12 rounded-2xl bg-ink text-white p-8 md:p-12 reveal">
-          <span class="inline-block text-sm font-semibold text-ink bg-teal rounded px-2.5 py-1">Principal</span>
-          <h3 class="mt-5 text-3xl md:text-4xl max-w-2xl">Contabilidade mensal para profissionais da saúde</h3>
-          <p class="mt-4 text-[#C9D3E3] max-w-2xl text-lg">Cuido da sua contabilidade, dos impostos e do controle financeiro todo mês. Você atende seus pacientes, eu mantenho tudo em dia e te explico cada número.</p>
-        </div>
-
-        <div class="mt-8 bg-white rounded-2xl border border-line divide-y divide-line reveal">
-          <div class="svc grid md:grid-cols-12 gap-2 md:gap-8 px-6 md:px-8 py-6 first:rounded-t-2xl">
-            <h3 class="md:col-span-4 text-xl">Abrir sua empresa</h3>
-            <p class="md:col-span-7 text-muted">Abertura de empresa sem custo, com o enquadramento certo desde o primeiro dia.</p>
+        <h2 class="text-[clamp(30px,4vw,44px)] max-w-3xl reveal">Autônomo ou empresa: veja a diferença no imposto</h2>
+        <div class="mt-12 grid md:grid-cols-2 gap-6">
+          <div class="mod reveal bg-white p-8 md:p-10">
+            <p class="mod-head"><span class="led" style="background:#4B5568"></span>Pessoa física</p>
+            <h3 class="mt-4 text-2xl">Autônomo (pessoa física)</h3>
+            <p class="mt-1 text-muted">Recolhendo o carnê-leão <span class="text-sm">(o imposto mensal de quem recebe como pessoa física)</span></p>
+            <p class="mt-8 text-sm text-muted">Imposto que pode chegar a</p>
+            <p class="num mt-1 text-6xl md:text-7xl text-ink">27,5%</p>
+            <div class="bar mt-6" role="img" aria-label="Escala de 0% a 30%: barra em 27,5%, a maior das duas"><span style="--w:91.67%;background:#4B5568"></span></div>
+            <div class="scale" aria-hidden="true"><u style="left:91.67%;color:#4B5568"></u><i style="left:0"></i><b style="left:0">0%</b><i style="left:33.33%"></i><b style="left:33.33%;transform:translateX(-50%)">10%</b><i style="left:66.66%"></i><b style="left:66.66%;transform:translateX(-50%)">20%</b><i style="left:calc(100% - 1px)"></i><b style="right:0">30%</b></div>
           </div>
-          <div class="svc grid md:grid-cols-12 gap-2 md:gap-8 px-6 md:px-8 py-6">
-            <h3 class="md:col-span-4 text-xl">Impostos e obrigações</h3>
-            <p class="md:col-span-7 text-muted">Obrigações fiscais, imposto de renda e regularização de dívidas.</p>
-          </div>
-          <div class="svc grid md:grid-cols-12 gap-2 md:gap-8 px-6 md:px-8 py-6">
-            <h3 class="md:col-span-4 text-xl">Equipe e folha</h3>
-            <p class="md:col-span-7 text-muted">Obrigações trabalhistas e folha de pagamento, se você tem ou vai ter equipe.</p>
-          </div>
-          <div class="svc grid md:grid-cols-12 gap-2 md:gap-8 px-6 md:px-8 py-6 last:rounded-b-2xl">
-            <h3 class="md:col-span-4 text-xl">Consultoria</h3>
-            <p class="md:col-span-7 text-muted">Assessoria financeira, gerencial e planejamento tributário. Consultoria gratuita na primeira conversa.</p>
+          <div class="mod reveal bg-white p-8 md:p-10" style="border-color:#1F3A6E">
+            <p class="mod-head"><span class="led"></span>Pessoa jurídica</p>
+            <h3 class="mt-4 text-2xl">Empresa (pessoa jurídica)</h3>
+            <p class="mt-1 text-muted">No Simples Nacional</p>
+            <p class="mt-8 text-sm text-muted">Pagando</p>
+            <p class="num mt-1 text-6xl md:text-7xl text-brand">6%</p>
+            <div class="bar mt-6" role="img" aria-label="Escala de 0% a 30%: barra em 6%, um quinto da escala"><span style="--w:20%;background:#1F3A6E"></span></div>
+            <div class="scale" aria-hidden="true"><u style="left:20%;color:#1F3A6E"></u><i style="left:0"></i><b style="left:0">0%</b><i style="left:33.33%"></i><b style="left:33.33%;transform:translateX(-50%)">10%</b><i style="left:66.66%"></i><b style="left:66.66%;transform:translateX(-50%)">20%</b><i style="left:calc(100% - 1px)"></i><b style="right:0">30%</b></div>
           </div>
         </div>
+        <p class="mt-8 text-lg text-muted max-w-[60ch] reveal">Em nossa conversa, mostramos qual é a melhor opção para você.</p>
+        <p class="mt-3 text-sm text-muted max-w-[60ch] reveal">Alíquota inicial do Simples Nacional. O percentual final depende do faturamento e do enquadramento da sua atividade.</p>
+      </div>
+    </section>
 
-        <p class="mt-6 text-[15px] text-muted reveal">Também atendo outros profissionais e pequenos negócios.</p>
+    <!-- ============ 7. AVALIAÇÕES ============ -->
+    <section id="avaliacoes" class="py-16 md:py-28 bg-ink text-white">
+      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
+        <h2 class="text-[clamp(30px,4vw,44px)] reveal">Quem é cliente, recomenda</h2>
+        <p class="sr-only">5,0 estrelas em 148 avaliações no Google.</p>
+        <div class="mod-dark mt-10 reveal grid grid-cols-2 divide-x divide-white/10 max-w-2xl" aria-hidden="true">
+          <div class="p-6 md:p-8">
+            <p class="mod-head"><span class="led"></span>Nota</p>
+            <p class="num mt-4 text-6xl md:text-7xl"><span data-count="5" data-dec="1">5,0</span></p>
+            <p class="mt-3 text-[#E8A317] tracking-widest">★★★★★</p>
+          </div>
+          <div class="p-6 md:p-8">
+            <p class="mod-head"><span class="led"></span>Avaliações</p>
+            <p class="num mt-4 text-6xl md:text-7xl"><span data-count="148">148</span></p>
+            <p class="mt-3 text-[#C9D3E3]">no Google</p>
+          </div>
+        </div>
+
+        <div class="mt-12 grid lg:grid-cols-3 gap-6">
+          <figure class="reveal rounded-2xl bg-white/[0.06] border border-white/10 p-8">
+            <p class="flex items-center gap-2 text-sm font-semibold text-teal"><span class="led"></span>Explicação clara</p>
+            <blockquote class="mt-3 text-lg">“Excelência em atendimento de forma atenciosa, prática e objetiva.”</blockquote>
+            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Fabíola Pimentel, psicóloga</figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl bg-white/[0.06] border border-white/10 p-8">
+            <p class="flex items-center gap-2 text-sm font-semibold text-teal"><span class="led"></span>Atendimento rápido e atencioso</p>
+            <blockquote class="mt-3 text-lg">“Excelente profissional, sempre atende na hora, resolve todos os meus questionamentos com assertividade. SUPER RECOMENDO”</blockquote>
+            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Monica Nabte</figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl bg-white/[0.06] border border-white/10 p-8">
+            <p class="flex items-center gap-2 text-sm font-semibold text-teal"><span class="led"></span>Resolveu o que o contador anterior não resolveu</p>
+            <blockquote class="mt-3 text-lg">“Excelente profissional, atencioso, competente, resolveu vários problemas que meu antigo contador não conseguia, super indico....”</blockquote>
+            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Luciene Ribeiro</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4 reveal">
+          <a href="https://www.google.com/maps/search/?api=1&query=Boik+Contabilidade+Consultiva+Av.+Maracan%C3%A3+1351+Rio+de+Janeiro" target="_blank" rel="noopener noreferrer"
+             class="btn inline-flex items-center rounded-lg border border-white/30 hover:border-white/70 font-semibold px-7 py-4">Ver todas as avaliações no Google</a>
+          <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%2C%20vi%20as%20avalia%C3%A7%C3%B5es%20e%20quero%20falar%20com%20voc%C3%AA."
+             target="_blank" rel="noopener noreferrer" data-cta="avaliacoes"
+             class="btn btn-light inline-flex items-center gap-2 rounded-lg font-semibold px-8 py-4">
+            <svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>
+            Pedir meu orçamento gratuito
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. COMO AJUDAMOS ============ -->
+    <section class="on-light py-16 md:py-24">
+      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
+        <h2 class="text-[clamp(30px,4vw,44px)] max-w-3xl reveal">Contabilidade sem complicação, feita para a sua profissão</h2>
+        <div class="mt-12 grid md:grid-cols-3 gap-6 md:gap-4 lg:gap-6">
+          <div class="card mod reveal bg-white p-8">
+            <p class="mod-head"><span class="led"></span>Imposto</p>
+            <h3 class="mt-4 text-2xl">Pague menos imposto, dentro da lei</h3>
+            <p class="mt-2 text-muted">Pague apenas 6% de imposto, dentro da lei.</p>
+          </div>
+          <div class="card mod reveal bg-white p-8">
+            <p class="mod-head"><span class="led"></span>Atendimento</p>
+            <h3 class="mt-4 text-2xl">Atendimento humano e rápido</h3>
+            <p class="mt-2 text-muted">Você fala direto com o contador especialista. Dúvida respondida com paciência, em linguagem simples, sem enrolação.</p>
+          </div>
+          <div class="card mod reveal bg-white p-8">
+            <p class="mod-head"><span class="led"></span>Especialidade</p>
+            <h3 class="mt-4 text-2xl">Especialista na área da saúde</h3>
+            <p class="mt-2 text-muted">Conhecemos as particularidades de psicólogos, médicos, dentistas e outras áreas da saúde, inclusive as regras do conselho de classe.</p>
+          </div>
+        </div>
+
+        <ul class="mt-8 flex flex-wrap gap-2 reveal" aria-label="Quem atendemos">
+          <li class="rounded-full bg-[#DCF3EE] text-ink text-[15px] font-medium px-4 py-2">Psicólogos</li>
+          <li class="rounded-full bg-[#DCF3EE] text-ink text-[15px] font-medium px-4 py-2">Médicos</li>
+          <li class="rounded-full bg-[#DCF3EE] text-ink text-[15px] font-medium px-4 py-2">Dentistas</li>
+          <li class="rounded-full bg-[#DCF3EE] text-ink text-[15px] font-medium px-4 py-2">Clínicas e consultórios</li>
+        </ul>
+
+        <h3 class="mt-20 text-2xl md:text-3xl reveal">Duas promessas. Cumpridas todo mês.</h3>
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <div class="mod reveal bg-paper p-8 md:p-10">
+            <p class="mod-head"><span class="led"></span>Promessa 1</p>
+            <h3 class="mt-4 text-2xl md:text-3xl">Pagar menos impostos, dentro da lei</h3>
+            <ul class="mt-5 space-y-3 text-muted">
+              <li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Pague um imposto mensal a partir de 6%</li>
+              <li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Escolha certa do regime tributário (Simples com Fator R ou Lucro Presumido)<span class="block mt-1 text-sm">Em português claro: o regime define como o seu imposto é calculado. Na conversa, mostramos qual compensa mais para você.</span></li>
+              <li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Planejamento para a reforma tributária na saúde</li>
+            </ul>
+          </div>
+          <div class="mod reveal bg-paper p-8 md:p-10">
+            <p class="mod-head"><span class="led"></span>Promessa 2</p>
+            <h3 class="mt-4 text-2xl md:text-3xl">Atendimento humanizado e especializado</h3>
+            <ul class="mt-5 space-y-3 text-muted">
+              <li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Você fala direto com o contador especialista na sua área, pelo WhatsApp</li>
+              <li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Explicação simples, sem “contabilês”</li>
+              <li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Resposta rápida nas demandas do dia a dia</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 5. FAIXA DE DESTAQUE ============ -->
+    <section class="bg-ink text-white py-16 md:py-20 text-center">
+      <div class="max-w-[820px] mx-auto px-6 reveal">
+        <h2 data-fill class="font-display text-3xl md:text-5xl">Quando eu preciso, você resolve.</h2>
+        <p class="mt-4 text-lg text-[#C9D3E3]">É isso que os nossos clientes mais repetem nas avaliações.</p>
+        <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vi%20que%20voc%C3%AA%20resolve%20r%C3%A1pido.%20Quero%20falar%20com%20voc%C3%AA."
+           target="_blank" rel="noopener noreferrer" data-cta="faixa"
+           class="btn btn-light mt-8 inline-flex items-center gap-2 rounded-lg font-semibold px-8 py-4">
+          <svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>
+          Falar agora no WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 6. O QUE FAZEMOS PARA VOCÊ ============ -->
+    <section id="servicos" class="on-light py-16 md:py-28 bg-paper border-b border-line">
+      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
+        <h2 class="text-[clamp(30px,4vw,44px)] reveal">O que fazemos para você</h2>
+        <div class="mod mt-10 reveal bg-white p-7 md:p-8">
+          <p class="mod-head"><span class="led"></span>Em todas as áreas</p>
+          <ul class="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-lg"><li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Te auxiliando nas demandas do dia a dia</li><li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Suporte 5 estrelas do Google</li><li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Carnê-leão e Receita Saúde em dia</li><li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Pagamento de 6% de imposto mensal</li></ul>
+        </div>
+        <div class="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div class="card mod reveal bg-white p-7">
+            <p class="mod-head"><span class="led"></span>Psicologia</p>
+            <h3 class="mt-4 text-2xl">Psicólogos</h3>
+            <p class="mt-3 text-muted">Atendimento com contador especializado em psicólogos.</p>
+          </div>
+          <div class="card mod reveal bg-white p-7">
+            <p class="mod-head"><span class="led"></span>Odontologia</p>
+            <h3 class="mt-4 text-2xl">Dentistas</h3>
+            <p class="mt-3 text-muted">Atendimento com contador especializado em dentistas.</p>
+          </div>
+          <div class="card mod reveal bg-white p-7">
+            <p class="mod-head"><span class="led"></span>Medicina</p>
+            <h3 class="mt-4 text-2xl">Médicos</h3>
+            <p class="mt-3 text-muted">Atendimento com contador especializado em médicos.</p>
+          </div>
+          <div class="card mod reveal bg-white p-7">
+            <p class="mod-head"><span class="led"></span>Saúde</p>
+            <h3 class="mt-4 text-2xl">Outras áreas da saúde</h3>
+            <p class="mt-3 text-muted">Atendimento com contador especializado na sua área.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. COMO COMEÇAR ============ -->
+    <section class="on-light py-16 md:py-28">
+      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
+        <h2 class="text-[clamp(30px,4vw,44px)] reveal">Como começar</h2>
+        <ol class="mt-14 grid md:grid-cols-3 gap-10 md:gap-8">
+          <li class="reveal">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 shrink-0 rounded-full bg-brand text-white font-display text-xl flex items-center justify-center">1</span>
+              <span class="hidden md:block bar track flex-1" aria-hidden="true"><span style="--w:100%;background:#1F3A6E;transition-delay:200ms"></span></span>
+            </div>
+            <h3 class="mt-5 text-2xl">Conversa gratuita</h3>
+            <p class="mt-2 text-muted">Pelo WhatsApp, você conta sua situação e eu mostro quanto dá para economizar.</p>
+          </li>
+          <li class="reveal">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 shrink-0 rounded-full bg-brand text-white font-display text-xl flex items-center justify-center">2</span>
+              <span class="hidden md:block bar track flex-1" aria-hidden="true"><span style="--w:100%;background:#1F3A6E;transition-delay:600ms"></span></span>
+            </div>
+            <h3 class="mt-5 text-2xl">Abertura ou troca de contador</h3>
+            <p class="mt-2 text-muted">Abertura de empresa sem complicação, ou a troca de contador feita por nós. Entraremos em contato com o contador e faremos toda a migração sem complicação.</p>
+            <p class="mod-head mt-4"><span class="led"></span>Empresa pronta em cerca de 7 dias</p>
+          </li>
+          <li class="reveal">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 shrink-0 rounded-full bg-brand text-white font-display text-xl flex items-center justify-center">3</span>
+            </div>
+            <h3 class="mt-5 text-2xl">Tudo em dia, todo mês</h3>
+            <p class="mt-2 text-muted">Impostos calculados, guias enviadas e dúvidas respondidas. Você cuida dos pacientes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 9. DÚVIDAS FREQUENTES ============ -->
+    <section id="duvidas" class="on-light py-16 md:py-28 bg-paper border-y border-line">
+      <div class="max-w-[820px] mx-auto px-6 md:px-12">
+        <h2 class="text-[clamp(30px,4vw,44px)] reveal">Dúvidas frequentes</h2>
+
+        <div class="mod bg-white mt-10 reveal px-6 md:px-8 [&>details:last-child]:border-b-0">
+          <p class="mod-head py-4 border-b border-line"><span class="led"></span>Respostas diretas</p>
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none py-5">
+              Qual a forma que o profissional da área médica tem para trabalhar?
+              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="ans pb-5 text-muted">Há duas formas principais: como autônomo (pessoa física), recolhendo o carnê-leão, com imposto que pode chegar a 27,5%, ou com empresa (pessoa jurídica), no Simples Nacional, pagando 6% de imposto. Em nossa conversa, mostramos qual é a melhor opção para você. Para mais informações, nos consulte pelo WhatsApp.</p>
+          </details>
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none py-5">
+              Vale a pena abrir empresa?
+              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="ans pb-5 text-muted">Depende do seu faturamento. Em nossa conversa, faremos a conta com os seus números.</p>
+          </details>
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none py-5">
+              Trocar de contador dá trabalho?
+              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="ans pb-5 text-muted">Nenhum trabalho. Nós cuidamos da transição com o contador anterior.</p>
+          </details>
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none py-5">
+              Quanto custa?
+              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="ans pb-5 text-muted">O valor é personalizado e o orçamento é gratuito.</p>
+          </details>
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none py-5">
+              Vocês só atendem a área da saúde?
+              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="ans pb-5 text-muted">Não, atendemos outras áreas também. Para saber se a gente pode te ajudar, favor nos consultar pelo WhatsApp.</p>
+          </details>
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none py-5">
+              Psicólogos, dentistas, médicos e profissionais da área médica podem ser MEI?
+              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="ans pb-5 text-muted">Não. Por serem profissões regulamentadas, essas atividades não estão na lista permitida para o MEI. O caminho costuma ser abrir uma empresa no Simples Nacional, e a gente cuida de tudo para você. Para mais informações, nos consulte pelo WhatsApp.</p>
+          </details>
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none py-5">
+              Dá trabalho abrir uma empresa?
+              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="ans pb-5 text-muted">Não. Uma empresa fica apta para operar por volta de 7 dias. Nós cuidamos de todo o processo, do CNPJ às inscrições e licenças, e você só precisa enviar os documentos. Para mais informações, nos consulte pelo WhatsApp.</p>
+          </details>
+        </div>
 
         <div class="mt-10 reveal">
-          <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vi%20seus%20servi%C3%A7os%20no%20site%20e%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20contabilidade%20para%20profissionais%20da%20sa%C3%BAde."
-             target="_blank" rel="noopener noreferrer" data-cta="servicos"
+          <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Li%20as%20d%C3%BAvidas%20frequentes%20no%20site%20e%20ainda%20tenho%20uma%20d%C3%BAvida."
+             target="_blank" rel="noopener noreferrer" data-cta="duvidas"
              class="btn inline-flex items-center gap-2 rounded-lg bg-brand text-white font-semibold px-8 py-4">
             <svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>
             Tirar minha dúvida no WhatsApp
@@ -288,247 +624,70 @@
       </div>
     </section>
 
-    <!-- ============ 4. POR QUE O DAVID ============ -->
-    <section class="on-light py-16 md:py-24">
-      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
-        <h2 class="text-3xl md:text-[44px] max-w-3xl reveal">Resposta rápida. Explicação clara. Foco em saúde.</h2>
-        <div class="mt-12 grid md:grid-cols-3 gap-6">
-          <div class="reveal rounded-2xl border border-line p-8">
-            <svg class="text-brand" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <h3 class="mt-5 text-2xl">Responde rápido</h3>
-            <p class="mt-2 text-muted">Sua dúvida não fica esperando. O atendimento é direto, pelo WhatsApp.</p>
-          </div>
-          <div class="reveal rounded-2xl border border-line p-8">
-            <svg class="text-brand" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg>
-            <h3 class="mt-5 text-2xl">Explica claro</h3>
-            <p class="mt-2 text-muted">Sem jargão. Cada imposto e cada obrigação explicados do jeito que você entende.</p>
-          </div>
-          <div class="reveal rounded-2xl border border-line p-8">
-            <svg class="text-brand" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
-            <h3 class="mt-5 text-2xl">Foco em saúde</h3>
-            <p class="mt-2 text-muted">Especialista em contabilidade para psicólogos, médicos, dentistas e outros profissionais da saúde. Eu conheço a sua rotina.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 5. AVALIAÇÕES ============ -->
-    <section id="avaliacoes" class="py-16 md:py-28 bg-ink text-white">
-      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
-        <div class="flex flex-wrap items-end gap-x-6 gap-y-2 reveal">
-          <p class="font-display text-7xl md:text-8xl leading-none" aria-label="Nota 5,0"><span data-count="5" data-dec="1">5,0</span></p>
-          <div class="pb-2">
-            <p class="text-teal text-xl tracking-widest" aria-hidden="true">★★★★★</p>
-            <h2 class="text-xl md:text-2xl"><span data-count="148">148</span> avaliações no Google</h2>
-          </div>
-        </div>
-
-        <figure class="mt-14 max-w-4xl reveal">
-          <blockquote class="font-display text-3xl md:text-5xl leading-[1.15]">“Profissional experiente e que consegue explicar tudo pra quem nao é da área como eu.”</blockquote>
-          <figcaption class="mt-5 text-[#9FB0CB]">Laysa Cristina</figcaption>
-        </figure>
-
-        <div class="mt-14 flex items-center justify-between reveal">
-          <p class="text-sm text-[#9FB0CB]">Mais avaliações de clientes</p>
-          <div class="flex gap-2">
-            <button type="button" id="prev" class="w-11 h-11 rounded-full border border-white/25 hover:border-white/70 flex items-center justify-center" aria-label="Avaliações anteriores">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button type="button" id="next" class="w-11 h-11 rounded-full border border-white/25 hover:border-white/70 flex items-center justify-center" aria-label="Próximas avaliações">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div id="strip" class="strip mt-5 flex gap-5 overflow-x-auto pb-2 -mx-6 px-6 md:mx-0 md:px-0" tabindex="0" aria-label="Avaliações de clientes">
-          <figure class="shrink-0 w-[300px] md:w-[380px] rounded-2xl bg-white/[0.06] border border-white/10 p-7">
-            <blockquote class="text-[17px]">“Excelência em atendimento de forma atenciosa, prática e objetiva.”</blockquote>
-            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Psicóloga Fabíola Pimentel</figcaption>
-          </figure>
-          <figure class="shrink-0 w-[300px] md:w-[380px] rounded-2xl bg-white/[0.06] border border-white/10 p-7">
-            <blockquote class="text-[17px]">“Excelente profissional, sempre atende na hora, resolve todos os meus questionamentos com assertividade. SUPER RECOMENDO”</blockquote>
-            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Monica Nabte</figcaption>
-          </figure>
-          <figure class="shrink-0 w-[300px] md:w-[380px] rounded-2xl bg-white/[0.06] border border-white/10 p-7">
-            <blockquote class="text-[17px]">“Somos Clientes e recomendamos. Excelência no atendimento e no desenvolvimento das atividades.”</blockquote>
-            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Oliveira e Madeira Consultoria e Psicologia</figcaption>
-          </figure>
-          <figure class="shrink-0 w-[300px] md:w-[380px] rounded-2xl bg-white/[0.06] border border-white/10 p-7">
-            <blockquote class="text-[17px]">“Ótimo contador! Claro, simples e te auxilia de forma rápida.”</blockquote>
-            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Indiana Ribeiro</figcaption>
-          </figure>
-          <figure class="shrink-0 w-[300px] md:w-[380px] rounded-2xl bg-white/[0.06] border border-white/10 p-7">
-            <blockquote class="text-[17px]">“Excelente profissional, atencioso, competente, resolveu vários problemas que meu antigo contador não conseguia, super indico....”</blockquote>
-            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Luciene Ribeiro</figcaption>
-          </figure>
-          <figure class="shrink-0 w-[300px] md:w-[380px] rounded-2xl bg-white/[0.06] border border-white/10 p-7">
-            <blockquote class="text-[17px]">“A Boik contabilidade consultiva faz a contabilidade da minha empresa mensalmente.Além de ser muito ética também me dá muitas dicas de negócio.Super indico a todos !”</blockquote>
-            <figcaption class="mt-4 text-sm text-[#9FB0CB]">Sabrina Tabac, Local Guide</figcaption>
-          </figure>
-        </div>
-
-        <div class="mt-12 reveal">
-          <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%2C%20vi%20as%20avalia%C3%A7%C3%B5es%20e%20quero%20pedir%20um%20or%C3%A7amento%20gratuito."
-             target="_blank" rel="noopener noreferrer" data-cta="avaliacoes"
-             class="btn btn-light inline-flex items-center gap-2 rounded-lg font-semibold px-8 py-4">
-            <svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>
-            Pedir orçamento gratuito
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 6. COMO FUNCIONA ============ -->
+    <!-- ============ 10. QUEM VAI TE ATENDER ============ -->
     <section class="on-light py-16 md:py-28">
-      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
-        <h2 class="text-3xl md:text-[44px] reveal">Começar é simples</h2>
-        <ol class="mt-14 grid md:grid-cols-3 gap-10 md:gap-8 relative">
-          <li class="reveal relative">
-            <div class="flex items-center gap-4">
-              <span class="w-12 h-12 shrink-0 rounded-full bg-brand text-white font-display text-xl flex items-center justify-center">1</span>
-              <span class="hidden md:block h-px flex-1 step-line"></span>
-            </div>
-            <h3 class="mt-5 text-2xl">Conversa grátis no WhatsApp</h3>
-            <p class="mt-2 text-muted">Você me conta sua situação e eu explico o melhor caminho.</p>
-          </li>
-          <li class="reveal relative">
-            <div class="flex items-center gap-4">
-              <span class="w-12 h-12 shrink-0 rounded-full bg-brand text-white font-display text-xl flex items-center justify-center">2</span>
-              <span class="hidden md:block h-px flex-1 step-line"></span>
-            </div>
-            <h3 class="mt-5 text-2xl">Abertura ou troca de contador</h3>
-            <p class="mt-2 text-muted">Eu cuido da papelada. Você só me envia os dados.</p>
-          </li>
-          <li class="reveal relative">
-            <div class="flex items-center gap-4">
-              <span class="w-12 h-12 shrink-0 rounded-full bg-brand text-white font-display text-xl flex items-center justify-center">3</span>
-            </div>
-            <h3 class="mt-5 text-2xl">Todo mês, tudo em dia</h3>
-            <p class="mt-2 text-muted">Você atende seus pacientes e eu cuido do resto.</p>
-          </li>
-        </ol>
+      <div class="max-w-[1200px] mx-auto px-6 md:px-12 grid md:grid-cols-12 gap-12 items-center">
+        <div class="md:col-span-4 reveal">
+          <div data-mask class="max-w-xs mx-auto md:max-w-none overflow-hidden rounded-xl">
+            <img src="assets/david-sobre.jpg" alt="David Boik" width="621" height="850" loading="lazy"
+                 class="w-full rounded-xl object-cover aspect-[4/5]">
+          </div>
+        </div>
+        <div class="md:col-span-8 reveal">
+          <h2 class="text-[clamp(30px,4vw,44px)]">David Boik, contador</h2>
+          <p class="mt-5 text-lg text-muted max-w-[60ch]">Contador registrado no CRC/RJ 129314/0-5, especializado em profissionais da saúde, com mais de 152 avaliações 5 estrelas no Google.</p>
+          <p class="mt-3 text-lg text-muted max-w-[60ch]">Seus clientes destacam a atenção, a clareza e a rapidez no atendimento.</p>
+          <p class="mt-4"><a href="https://www.google.com/maps/search/?api=1&query=Boik+Contabilidade+Consultiva+Av.+Maracan%C3%A3+1351+Rio+de+Janeiro" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand underline underline-offset-4">Ver todas as avaliações no Google →</a></p>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 7. PERGUNTAS FREQUENTES ============ -->
-    <section id="perguntas" class="on-light py-16 md:py-28 bg-paper border-y border-line">
-      <div class="max-w-[820px] mx-auto px-6 md:px-12">
-        <h2 class="text-3xl md:text-[44px] reveal">Perguntas que todo profissional da saúde faz</h2>
-
-        <div class="mt-10 border-t border-line reveal">
-          <details class="border-b border-line py-5">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none">
-              Você atende médicos, dentistas e psicólogos?
-              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <p class="ans mt-3 text-muted">Sim. Atendo psicólogos, médicos, dentistas e outros profissionais da saúde, em consultório próprio ou como autônomos.</p>
-          </details>
-          <details class="border-b border-line py-5">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none">
-              Autônomo, MEI ou empresa? Qual serve para mim?
-              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <p class="ans mt-3 text-muted">Depende do seu faturamento e da sua atividade. Na primeira conversa eu analiso o seu caso e te digo, em português claro, qual enquadramento faz sentido.</p>
-          </details>
-          <details class="border-b border-line py-5">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none">
-              Dá trabalho trocar de contador?
-              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <p class="ans mt-3 text-muted">Não para você. Eu cuido da papelada da troca. Você só me manda as informações que eu pedir.</p>
-          </details>
-          <details class="border-b border-line py-5">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none">
-              Você atende online?
-              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <p class="ans mt-3 text-muted">Sim. Atendo online e também presencialmente, na Tijuca, de segunda a sexta, das 9h às 17h.</p>
-          </details>
-          <details class="border-b border-line py-5">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-lg list-none">
-              Quanto custa?
-              <svg class="chev shrink-0 text-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <p class="ans mt-3 text-muted">Depende do seu caso. O orçamento é gratuito e feito sob medida, sem tabela pública.</p>
-          </details>
-        </div>
-
-        <div class="mt-10 reveal">
-          <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Li%20as%20perguntas%20frequentes%20no%20site%20e%20ainda%20tenho%20uma%20d%C3%BAvida."
-             target="_blank" rel="noopener noreferrer" data-cta="faq"
-             class="btn inline-flex items-center gap-2 rounded-lg bg-brand text-white font-semibold px-8 py-4">
-            <svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>
-            Ainda tenho uma dúvida
+    <!-- ============ 11. CTA FINAL + CONTATO ============ -->
+    <section id="contato" class="bg-ink text-white py-16 md:py-24">
+      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
+        <h2 data-fill class="font-display text-3xl md:text-5xl max-w-[20ch] reveal">Descubra quanto você pode economizar de imposto.</h2>
+        <div class="mt-8 reveal">
+          <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%20e%20quero%20descobrir%20quanto%20posso%20economizar%20de%20imposto."
+             target="_blank" rel="noopener noreferrer" data-cta="final"
+             class="btn btn-light magnetic inline-flex items-center gap-3 rounded-lg font-semibold px-9 py-5 text-lg">
+            <svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>
+            Quero entrar em contato agora
           </a>
         </div>
-      </div>
-    </section>
 
-    <!-- ============ 8. SOBRE + CTA FINAL + ONDE ESTAMOS ============ -->
-    <section id="contato" class="on-light py-16 md:py-28">
-      <div class="max-w-[1200px] mx-auto px-6 md:px-12">
-
-        <div class="grid md:grid-cols-12 gap-12 items-center">
-          <div class="md:col-span-4 reveal">
-            <img src="assets/david-sobre.jpg" alt="David Boik" width="621" height="850" loading="lazy"
-                 class="w-full max-w-xs mx-auto md:max-w-none rounded-xl object-cover aspect-[4/5]">
-          </div>
-          <div class="md:col-span-8 reveal">
-            <h2 class="text-3xl md:text-[44px]">Quem vai cuidar dos seus números</h2>
-            <p class="mt-5 text-lg text-muted max-w-[60ch]">David Boik é contador (CRC/RJ 129314/0-5) e atende profissionais da saúde, como psicólogos, médicos e dentistas, e pequenos negócios no Rio de Janeiro. Seus clientes destacam a atenção, a clareza e a rapidez no atendimento.</p>
-
-            <div class="mt-9">
-              <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%20e%20quero%20come%C3%A7ar.%20Pode%20me%20passar%20um%20or%C3%A7amento%20gratuito%3F"
-                 target="_blank" rel="noopener noreferrer" data-cta="final"
-                 class="btn inline-flex items-center gap-3 rounded-lg bg-brand text-white font-semibold px-10 py-5 text-lg shadow-[0_8px_24px_rgba(31,58,110,.25)]">
-                <svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>
-                Quero começar: pedir orçamento gratuito
-              </a>
-              <p class="mt-3 text-sm text-muted">Seg a sex, 9h às 17h. Fora do horário, respondo no próximo dia útil.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-20 grid md:grid-cols-2 gap-10 reveal">
-          <div>
-            <h3 class="text-2xl">Onde estamos</h3>
-            <address class="mt-3 not-italic text-muted">
-              Av. Maracanã, 1351 · Tijuca<br>
-              Rio de Janeiro, RJ · 20511-000<br>
-              Atendimento online e presencial
+        <div class="mt-14 grid md:grid-cols-3 gap-4 text-[15px] text-[#C9D3E3] reveal">
+          <div class="mod-dark p-6">
+            <p class="mod-head"><span class="led"></span>Endereço</p>
+            <address class="mt-2 not-italic">
+              <a class="inline-block py-3 hover:text-white underline-offset-4 hover:underline" href="https://www.google.com/maps/search/?api=1&query=Av.+Maracan%C3%A3+1351+Tijuca+Rio+de+Janeiro" target="_blank" rel="noopener noreferrer">Av. Maracanã, 1351, Tijuca, Rio de Janeiro, RJ</a>
             </address>
-            <ul class="mt-6 space-y-2 text-[15px]">
-              <li><a class="text-muted hover:text-ink underline-offset-4 hover:underline" href="tel:+5521993450602">Prefere ligar? (21) 99345-0602</a></li>
-              <li><a class="text-muted hover:text-ink underline-offset-4 hover:underline" href="mailto:david_bj16@hotmail.com?subject=Contato%20pelo%20site%20-%20Boik%20Contabilidade">david_bj16@hotmail.com</a></li>
-              <li><a class="text-muted hover:text-ink underline-offset-4 hover:underline" href="https://www.instagram.com/boikcontabilidade/" target="_blank" rel="noopener noreferrer">@boikcontabilidade</a></li>
-            </ul>
           </div>
-          <div class="rounded-xl overflow-hidden border border-line h-64 md:h-full min-h-[256px]">
-            <iframe title="Mapa: Av. Maracanã, 1351, Tijuca, Rio de Janeiro" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                    class="w-full h-full border-0"
-                    src="https://maps.google.com/maps?q=Av.%20Maracan%C3%A3%2C%201351%2C%20Tijuca%2C%20Rio%20de%20Janeiro&output=embed"></iframe>
+          <div class="mod-dark p-6">
+            <p class="mod-head"><span class="led"></span>Contato</p>
+            <p class="mt-2"><a class="inline-block py-3 hover:text-white underline-offset-4 hover:underline" href="tel:+5521993450602">(21) 99345-0602</a><button type="button" class="copy ml-2 inline-flex items-center min-h-[44px] px-3 text-sm rounded-md border border-white/25 hover:border-white/60" data-copy="(21) 99345-0602" aria-label="Copiar telefone">Copiar</button><br>
+              <a class="inline-block py-3 hover:text-white underline-offset-4 hover:underline" href="mailto:david_bj16@hotmail.com?subject=Contato%20pelo%20site%20-%20Boik%20Contabilidade">david_bj16@hotmail.com</a><button type="button" class="copy ml-2 inline-flex items-center min-h-[44px] px-3 text-sm rounded-md border border-white/25 hover:border-white/60" data-copy="david_bj16@hotmail.com" aria-label="Copiar e-mail">Copiar</button></p>
+          </div>
+          <div class="mod-dark p-6">
+            <p class="mod-head"><span class="led"></span>Instagram</p>
+            <p class="mt-2"><a class="inline-block py-3 hover:text-white underline-offset-4 hover:underline" href="https://www.instagram.com/davidboikcontador/" target="_blank" rel="noopener noreferrer">@davidboikcontador</a></p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ 9. RODAPÉ ============ -->
-  <footer class="on-light py-12 border-t border-line bg-paper">
-    <div class="max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-      <img src="assets/logo-boik.jpg" alt="Boik Contabilidade" width="333" height="128" loading="lazy" class="h-10 w-auto self-start mix-blend-multiply">
-      <div class="text-sm text-muted md:text-right">
-        <p>Boik Contabilidade Consultiva Ltda · CRC/RJ 129314/0-5</p>
-        <p class="mt-1"><a class="hover:text-ink underline-offset-4 hover:underline" href="https://www.instagram.com/boikcontabilidade/" target="_blank" rel="noopener noreferrer">Instagram @boikcontabilidade</a></p>
-        <p class="mt-3 max-w-md md:ml-auto">* Alíquota inicial do Simples Nacional. O percentual final depende do faturamento e do enquadramento da sua atividade.</p>
-      </div>
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="bg-ink text-[#9FB0CB] border-t border-white/10 py-8">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-12 text-sm space-y-2">
+      <p>Boik Contabilidade Consultiva Ltda · CNPJ 65.796.730/0001-96</p>
+      <p class="max-w-2xl">Alíquota inicial do Simples Nacional. O percentual final depende do faturamento e do enquadramento da sua atividade.</p>
     </div>
   </footer>
 
   <!-- Botão flutuante (somente mobile) -->
   <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AA."
      target="_blank" rel="noopener noreferrer" data-cta="flutuante" aria-label="Falar no WhatsApp"
-     class="btn md:hidden fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-teal text-ink font-semibold px-5 py-3 shadow-[0_6px_20px_rgba(0,0,0,0.25)]">
+     id="floatcta" class="btn float-cta md:hidden fixed right-4 z-50 inline-flex items-center gap-2 rounded-full bg-teal text-ink font-semibold px-5 py-3 shadow-[0_6px_20px_rgba(0,0,0,0.25)]" style="bottom:max(1rem,env(safe-area-inset-bottom));right:max(1rem,env(safe-area-inset-right))">
     <svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>
     WhatsApp
   </a>
@@ -539,19 +698,26 @@
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var WA = 'https://wa.me/5521993450602?text=';
 
-      // Entradas ao rolar
       var els = document.querySelectorAll('.reveal');
+      // Irmãos que aparecem juntos entram em sequência curta (máx. 3 passos)
+      if (!reduce) {
+        var seenParents = new Map();
+        els.forEach(function (e) {
+          var n = seenParents.get(e.parentNode) || 0;
+          seenParents.set(e.parentNode, n + 1);
+          if (n > 0) e.style.transitionDelay = Math.min(n, 3) * 70 + 'ms';
+        });
+      }
       if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-visible'); }); }
       else {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
-            if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+            if (en.isIntersecting) { var t = en.target; t.classList.add('is-visible'); io.unobserve(t); if (t.style.transitionDelay) setTimeout(function () { t.style.transitionDelay = ''; }, 1000); }
           });
         }, { threshold: 0.12 });
         els.forEach(function (e) { io.observe(e); });
       }
 
-      // Barra de progresso + link ativo no menu
       var bar = document.getElementById('progress');
       function onScroll() {
         var h = document.documentElement;
@@ -575,35 +741,52 @@
         Object.keys(map).forEach(function (id) { so.observe(document.getElementById(id)); });
       }
 
-      // Hero: escolha de área ajusta a mensagem do WhatsApp e a conversa de exemplo
+      // Hero: escolha de área ajusta a mensagem do WhatsApp
       var cta = document.getElementById('hero-cta');
-      var areaTxt = document.getElementById('area-txt');
       document.querySelectorAll('#chips .chip').forEach(function (btn) {
         btn.addEventListener('click', function () {
+          cta.classList.remove('nudge'); void cta.offsetWidth; cta.classList.add('nudge');
           var on = btn.getAttribute('aria-pressed') === 'true';
           document.querySelectorAll('#chips .chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
           if (on) {
-            cta.href = WA + encodeURIComponent('Oi, David! Vim pelo site e sou profissional da saúde. Quero pedir um orçamento gratuito.');
-            areaTxt.textContent = 'psicologia';
+            cta.href = WA + encodeURIComponent('Oi, David! Vim pelo site e sou profissional da saúde. Quero pagar menos imposto.');
           } else {
             btn.setAttribute('aria-pressed', 'true');
             var a = btn.getAttribute('data-area');
-            cta.href = WA + encodeURIComponent('Oi, David! Vim pelo site e atuo na área de ' + (a === 'outra área da saúde' ? 'saúde' : a) + '. Quero pedir um orçamento gratuito.');
-            areaTxt.textContent = a === 'outra área da saúde' ? 'saúde' : a;
+            var nome = a === 'outra área da saúde' ? 'saúde' : a;
+            cta.href = WA + encodeURIComponent('Oi, David! Vim pelo site e atuo na área de ' + nome + '. Quero pagar menos imposto.');
           }
         });
       });
 
-      // Hero: conversa de exemplo, uma vez
-      var m1 = document.getElementById('m1'), ty = document.getElementById('typing'),
-          m2 = document.getElementById('m2'), m3 = document.getElementById('m3');
-      if (reduce) { m1.classList.add('on'); m2.classList.add('on'); m3.classList.add('on'); ty.style.display = 'none'; }
-      else {
-        setTimeout(function () { m1.classList.add('on'); }, 1000);
-        setTimeout(function () { ty.classList.add('on'); }, 1900);
-        setTimeout(function () { ty.style.display = 'none'; m2.classList.add('on'); }, 3300);
-        setTimeout(function () { m3.classList.add('on'); }, 4300);
+      // Prévia da mensagem que o WhatsApp vai abrir
+      var prev = document.getElementById('msg-preview');
+      function showMsg() {
+        if (!prev) return;
+        var t = decodeURIComponent(cta.href.slice(WA.length));
+        prev.style.opacity = 0;
+        setTimeout(function () { prev.textContent = '“' + t + '”'; prev.style.opacity = 1; }, reduce ? 0 : 150);
       }
+      showMsg();
+      document.querySelectorAll('#chips .chip').forEach(function (b) { b.addEventListener('click', showMsg); });
+
+      // Copiar telefone e e-mail
+      document.querySelectorAll('[data-copy]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var ok = function () {
+            b.textContent = 'Copiado'; b.setAttribute('data-done', 'true');
+            setTimeout(function () { b.textContent = 'Copiar'; b.removeAttribute('data-done'); }, 1800);
+          };
+          var txt = b.getAttribute('data-copy');
+          var fallback = function () {
+            var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { if (document.execCommand('copy')) ok(); } catch (e) {}
+            document.body.removeChild(ta);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+        });
+      });
 
       // Contagem da nota e das avaliações
       var cnt = document.querySelectorAll('[data-count]');
@@ -626,11 +809,150 @@
         cnt.forEach(function (c) { co.observe(c); });
       }
 
-      // Carrossel de avaliações (só por ação do usuário)
-      var strip = document.getElementById('strip');
-      function slide(dir) { strip.scrollBy({ left: dir * Math.min(400, strip.clientWidth * 0.85), behavior: reduce ? 'auto' : 'smooth' }); }
-      document.getElementById('prev').addEventListener('click', function () { slide(-1); });
-      document.getElementById('next').addEventListener('click', function () { slide(1); });
+
+
+      // ---- Continuidade: o site inteiro rola como uma peça só ----
+      var heroCopy = document.getElementById('hero-copy'), heroMedia = document.getElementById('hero-media');
+      var heroSec = heroCopy && heroCopy.closest('section');
+
+      // 1. Entrada: o fim de cada animação libera o elemento; sem animação, tudo já está visível
+      var appears = document.querySelectorAll('.appear');
+      appears.forEach(function (el) { el.addEventListener('animationend', function (e) { if (e.target === el) el.classList.add('is-in'); }, { once: true }); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        var running = false;
+        appears.forEach(function (el) { if (el.getAnimations && el.getAnimations().some(function (a) { return a.playState === 'running' || a.playState === 'finished'; })) running = true; });
+        if (!running) appears.forEach(function (el) { el.classList.add('is-in'); });
+      }); });
+
+      // 2. Título do hero: palavras que sobem de uma máscara
+      var h1 = document.getElementById('hero-h1');
+      if (h1 && !reduce) {
+        h1.setAttribute('aria-label', h1.textContent);
+        var wi = 0;
+        (function walk(n) {
+          Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+            if (c.nodeType === 3) {
+              var f = document.createDocumentFragment();
+              c.textContent.split(/(\s+)/).forEach(function (p) {
+                if (!p) return;
+                if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(' ')); return; }
+                var w = document.createElement('span'), i = document.createElement('span');
+                w.className = 'hw'; w.setAttribute('aria-hidden', 'true');
+                i.style.setProperty('--i', wi++); i.textContent = p; w.appendChild(i); f.appendChild(w);
+              });
+              c.parentNode.replaceChild(f, c);
+            } else if (c.nodeType === 1) walk(c);
+          });
+        })(h1);
+      }
+
+      // 3. Texto que se preenche enquanto você rola
+      var fills = [];
+      document.querySelectorAll('[data-fill]').forEach(function (h) {
+        if (reduce) return;
+        var words = [];
+        (function walk(n) {
+          Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+            if (c.nodeType === 3) {
+              var f = document.createDocumentFragment();
+              c.textContent.split(/(\s+)/).forEach(function (p) {
+                if (!p) return;
+                if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(' ')); return; }
+                var w = document.createElement('span'); w.className = 'fw'; w.textContent = p; f.appendChild(w); words.push(w);
+              });
+              c.parentNode.replaceChild(f, c);
+            }
+          });
+        })(h);
+        h.classList.add('fill-on'); fills.push({ el: h, words: words });
+      });
+
+      // 4. Máscara que revela a foto
+      var masks = document.querySelectorAll('[data-mask]');
+      if (!reduce && 'IntersectionObserver' in window) {
+        var mo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target._mask.classList.add('mask-in'); mo.unobserve(e.target); } }); }, { threshold: 0.2 });
+        // observa o contêiner (a própria máscara recortada não conta como visível)
+        masks.forEach(function (m) { m.classList.add('mask-ready'); m.parentNode._mask = m; mo.observe(m.parentNode); });
+      }
+
+      // 5. Um quadro por vez: o hero recua e os textos se preenchem conforme a rolagem
+      var ticking = false;
+      function frame() {
+        ticking = false;
+        var vh = window.innerHeight;
+        if (heroSec && !reduce) {
+          var p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroSec.offsetHeight)));
+          if (p < 1 || heroCopy.style.transform) {
+            heroCopy.style.transform = 'translate3d(0,' + (p * 44).toFixed(1) + 'px,0)';
+            heroCopy.style.opacity = (1 - p * 0.65).toFixed(3);
+            heroMedia.style.transform = 'translate3d(0,' + (p * -26).toFixed(1) + 'px,0)';
+          }
+        }
+        fills.forEach(function (f) {
+          var r = f.el.getBoundingClientRect();
+          var t = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.42)));
+          var n = f.words.length;
+          f.words.forEach(function (w, i) {
+            var o = Math.min(1, Math.max(0, t * (n + 2) - i));
+            w.style.opacity = (0.28 + 0.72 * o).toFixed(3);
+          });
+        });
+      }
+      function queue() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+      window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue); frame();
+
+      // 6. Rolagem com inércia (mouse e trackpad); toque, teclado e movimento reduzido ficam nativos
+      if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+        var root = document.documentElement, target = window.scrollY, cur = target, raf = 0;
+        root.style.scrollBehavior = 'auto';
+        var maxY = function () { return root.scrollHeight - window.innerHeight; };
+        var run = function () {
+          cur += (target - cur) * 0.11;
+          if (Math.abs(target - cur) < 0.4) { cur = target; window.scrollTo({ top: cur, behavior: 'instant' }); raf = 0; return; }
+          window.scrollTo({ top: cur, behavior: 'instant' }); raf = requestAnimationFrame(run);
+        };
+        var go = function (y) { target = Math.max(0, Math.min(maxY(), y)); if (!raf) { cur = window.scrollY; raf = requestAnimationFrame(run); } };
+        window.addEventListener('wheel', function (e) {
+          if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+          e.preventDefault();
+          if (!raf) target = window.scrollY;
+          go(target + e.deltaY * (e.deltaMode === 1 ? 32 : 1));
+        }, { passive: false });
+        window.addEventListener('scroll', function () { if (!raf) { target = cur = window.scrollY; } }, { passive: true });
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest('a[href^="#"]');
+          if (!a || a.getAttribute('href').length < 2) return;
+          var t = document.querySelector(a.getAttribute('href'));
+          if (!t) return;
+          e.preventDefault(); go(t.getBoundingClientRect().top + window.scrollY - 88);
+        });
+      }
+
+      // 7. Botões que puxam levemente o cursor
+      if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+        var mags = document.querySelectorAll('.magnetic');
+        document.addEventListener('pointermove', function (e) {
+          mags.forEach(function (m) {
+            var r = m.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+            if (Math.abs(dx) < r.width / 2 + 28 && Math.abs(dy) < r.height / 2 + 28) {
+              m.style.setProperty('--mx', Math.max(-8, Math.min(8, dx * 0.16)).toFixed(1) + 'px');
+              m.style.setProperty('--my', Math.max(-6, Math.min(6, dy * 0.22)).toFixed(1) + 'px');
+            } else { m.style.removeProperty('--mx'); m.style.removeProperty('--my'); }
+          });
+        });
+      }
+
+      // Botão flutuante: some enquanto o botão e os chips do hero estão na tela
+      var fl = document.getElementById('floatcta');
+      if (fl && 'IntersectionObserver' in window) {
+        var seen = {};
+        var fo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
+          fl.classList.toggle('is-away', !!(seen['hero-cta'] || seen['chips']));
+        });
+        fo.observe(document.getElementById('hero-cta'));
+        fo.observe(document.getElementById('chips'));
+      }
 
       // Eventos de clique por botão (data-cta). Conecta ao analytics se existir.
       document.addEventListener('click', function (ev) {
