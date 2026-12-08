@@ -110,8 +110,11 @@
     .bar { height: 10px; border-radius: 9999px; background: #DDE3EC; overflow: hidden; }
     .bar > span { display: block; height: 100%; width: 0; border-radius: 9999px; transition: width 900ms cubic-bezier(.2,.7,.2,1) 200ms; }
     .is-visible .bar > span { width: var(--w); }
-    .float-cta { transition: opacity 250ms ease, transform 250ms ease; }
-    .float-cta.is-away { opacity: 0; transform: translateY(12px); pointer-events: none; }
+    .float-cta { transition: transform 200ms cubic-bezier(.16,1,.3,1), box-shadow 200ms ease; animation: float-in 500ms cubic-bezier(.16,1,.3,1) 1.2s both; }
+    .float-cta:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px rgba(14,27,51,.4); }
+    .float-cta:active { transform: scale(.96); }
+    .float-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @keyframes float-in { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
     /* Painel de instrumento: módulos com rótulo, LED e leitura */
     .mod { border: 1px solid #DDE3EC; border-radius: 16px; }
     .mod-dark { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; }
@@ -169,6 +172,7 @@
       .is-visible .led::after, .nudge, .hero-ring, .hero-ticks { animation: none !important; }
       details::details-content { transition: none; }
       .btn, .card, .nav-link::after, .float-cta { transition: none; }
+      .float-cta { animation: none; }
       .bar > span { width: var(--w) !important; transition: none; }
       .btn:hover, .card:hover { transform: none; }
       .dots span { animation: none; }
@@ -702,12 +706,11 @@
     </div>
   </footer>
 
-  <!-- Botão flutuante (somente mobile) -->
+  <!-- Botão flutuante do WhatsApp: fixo no canto inferior direito em todas as telas -->
   <a href="https://wa.me/5521993450602?text=Oi%2C%20David%21%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AA."
-     target="_blank" rel="noopener noreferrer" data-cta="flutuante" aria-label="Falar no WhatsApp"
-     id="floatcta" class="btn float-cta md:hidden fixed right-4 z-50 inline-flex items-center gap-2 rounded-full bg-teal text-ink font-semibold px-5 py-3 shadow-[0_6px_20px_rgba(0,0,0,0.25)]" style="bottom:max(1rem,env(safe-area-inset-bottom));right:max(1rem,env(safe-area-inset-right))">
-    <svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>
-    WhatsApp
+     target="_blank" rel="noopener noreferrer" data-cta="flutuante" aria-label="Falar com o David no WhatsApp" title="Falar no WhatsApp"
+     id="floatcta" class="float-cta fixed z-50 inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-teal text-ink shadow-[0_8px_24px_rgba(14,27,51,0.35)] ring-1 ring-white/20" style="bottom:max(1.25rem,env(safe-area-inset-bottom));right:max(1.25rem,env(safe-area-inset-right))">
+    <svg width="30" height="30" aria-hidden="true" class="md:w-[34px] md:h-[34px]"><use href="#wa"/></svg>
   </a>
 
   <!-- GA4/Plausible aqui -->
@@ -958,18 +961,6 @@
             } else { m.style.removeProperty('--mx'); m.style.removeProperty('--my'); }
           });
         });
-      }
-
-      // Botão flutuante: some enquanto o botão e os chips do hero estão na tela
-      var fl = document.getElementById('floatcta');
-      if (fl && 'IntersectionObserver' in window) {
-        var seen = {};
-        var fo = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
-          fl.classList.toggle('is-away', !!(seen['hero-cta'] || seen['chips']));
-        });
-        fo.observe(document.getElementById('hero-cta'));
-        fo.observe(document.getElementById('chips'));
       }
 
       // Eventos de clique por botão (data-cta). Conecta ao analytics se existir.
